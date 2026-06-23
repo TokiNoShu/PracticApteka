@@ -1,0 +1,64 @@
+﻿<Window x:Class="PracticApteka.Views.MedicationEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PracticApteka.Views"
+        Title="Редактирование лекарства" Height="450" Width="500" 
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Название" Grid.Row="0" Grid.Column="0" Margin="0,5"/>
+        <TextBox x:Name="NameBox" Grid.Row="0" Grid.Column="1" Margin="5"
+                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                 materialDesign:HintAssist.Hint="Введите название"/>
+
+        <Label Content="Производитель" Grid.Row="1" Grid.Column="0" Margin="0,5"/>
+        <ComboBox x:Name="ManufacturerCombo" Grid.Row="1" Grid.Column="1" Margin="5"
+                  Style="{StaticResource MaterialDesignComboBox}" 
+                  DisplayMemberPath="Name" SelectedValuePath="Id"/>
+
+        <Label Content="Категория" Grid.Row="2" Grid.Column="0" Margin="0,5"/>
+        <ComboBox x:Name="CategoryCombo" Grid.Row="2" Grid.Column="1" Margin="5"
+                  Style="{StaticResource MaterialDesignComboBox}"
+                  DisplayMemberPath="Name" SelectedValuePath="Id"/>
+
+        <Label Content="Цена" Grid.Row="3" Grid.Column="0" Margin="0,5"/>
+        <TextBox x:Name="PriceBox" Grid.Row="3" Grid.Column="1" Margin="5"
+                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                 materialDesign:HintAssist.Hint="0.00"/>
+
+        <Label Content="Остаток" Grid.Row="4" Grid.Column="0" Margin="0,5"/>
+        <TextBox x:Name="StockBox" Grid.Row="4" Grid.Column="1" Margin="5"
+                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                 materialDesign:HintAssist.Hint="0"/>
+
+        <Label Content="Аналог" Grid.Row="5" Grid.Column="0" Margin="0,5"/>
+        <ComboBox x:Name="AnalogCombo" Grid.Row="5" Grid.Column="1" Margin="5"
+                  Style="{StaticResource MaterialDesignComboBox}"
+                  DisplayMemberPath="Content" SelectedValuePath="Tag"/>
+
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="0,20">
+            <Button Content="Сохранить" Style="{StaticResource MaterialDesignRaisedButton}" 
+                    Click="Save_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Style="{StaticResource MaterialDesignRaisedButton}" 
+                    Click="Cancel_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>
